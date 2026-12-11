@@ -1,0 +1,376 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+    \begin{filecontents}{citations.bib}
+@misc{sonawane2023design,
+      title={Design Space and Variability Analysis of SOI MOSFET for Ultra-Low Power Band-to-Band Tunneling Neurons}, 
+      author={Jay Sonawane and Shubham Patil and Abhishek Kadam and Ajay Kumar Singh and Sandip Lashkare and Veeresh Deshpande and Udayan Ganguly},
+      year={2023},
+      eprint={2311.18577},
+      archivePrefix={arXiv},
+      primaryClass={physics.app-ph}
+}
+@article{article,
+author = {Agopian, Paula and Martino, Márcio and Dos Santos Filho, Sebastião and Martino, J.A. and Rooyackers, R. and Leonelli, Daniele and Claeys, C.},
+year = {2012},
+month = {12},
+pages = {141–146},
+title = {Temperature impact on the tunnel fet off-state current components},
+volume = {78},
+journal = {Solid-State Electronics},
+doi = {10.1016/j.sse.2012.05.053}
+}
+@phdthesis{tuwien,
+  author  = "Robert Entner",
+  title   = "Modeling and Simulation of
+Negative bias temperature Instability ",
+  school  = "Vienna University of Technology ",
+  year    = "2007"
+}
+@ARTICLE{9082814,
+
+  author={Chavan, Tanmay and Dutta, Sangya and Mohapatra, Nihar R. and Ganguly, Udayan},
+
+  journal={IEEE Transactions on Electron Devices}, 
+
+  title={Band-to-Band Tunneling Based Ultra-Energy-Efficient Silicon Neuron}, 
+
+  year={2020},
+
+  volume={67},
+
+  number={6},
+
+  pages={2614-2620},
+
+  keywords={Neurons;Silicon-on-insulator;Tunneling;Logic gates;MOSFET;Biological system modeling;Band-to-band tunneling (BTBT);leaky integrate-and-fire (LIF);neuron;silicon-on-insulator (SOI)},
+
+  doi={10.1109/TED.2020.2985167}}
+  @manual{sen1,
+  title        = "Sentaurus Device Manual",
+  organization = "Synopsys",
+  address      = "Santa Clara",
+  year         = "2010"
+
+}
+@ARTICLE{9782075,
+
+  author={Singh, Ajay Kumar and Saraswat, Vivek and Baghini, Maryam Shojaei and Ganguly, Udayan},
+
+  journal={IEEE Transactions on Circuits and Systems I: Regular Papers}, 
+
+  title={Quantum Tunneling Based Ultra-Compact and Energy Efficient Spiking Neuron Enables Hardware SNN}, 
+
+  year={2022},
+
+  volume={69},
+
+  number={8},
+
+  pages={3212-3224},
+
+  keywords={Neurons;Synapses;Biological neural networks;Hardware;Tunneling;Pulse shaping methods;Capacitors;Leaky-integrate-and-fire (LIF);low-power neuron;band-to-band-tunneling (BTBT);quantum-tunneling;spiking neural network (SNN);CMOS;neuromorphic;liquid state machine (LSM);speech classification},
+
+  doi={10.1109/TCSI.2022.3172176}}
+
+@inproceedings{Fukuda2013OnTN,
+  title={On the nonlocal modeling of tunnel-FETs Device and Compact models},
+  author={Koichi Fukuda and Takahiro Mori and Wataru Mizubayashi and Yukinori Morita and Akihito Tanabe and Meishoku Masahara and Tetsuji Yasuda and Shinji Migita and Hiroyuki Ota},
+  year={2013},
+  url={https://api.semanticscholar.org/CorpusID:221968337}
+}
+@book{10815, author = { Taur, Yuan and Ning, Tak H. }, title = { Fundamentals of modern VLSI devices }, publisher = { Cambridge University Press}, year = {1998} }
+@ARTICLE{121690,
+
+  author={Hurkx, G.A.M. and Klaassen, D.B.M. and Knuvers, M.P.G.},
+
+  journal={IEEE Transactions on Electron Devices}, 
+
+  title={A new recombination model for device simulation including tunneling}, 
+
+  year={1992},
+
+  volume={39},
+
+  number={2},
+
+  pages={331-338},
+
+  keywords={Tunneling;Electron traps;Current density;Numerical simulation;P-n junctions;Temperature dependence;Spontaneous emission;Equations;Voltage;Analytical models},
+
+  doi={10.1109/16.121690}}
+
+@article{SCHENK199319,
+title = {Rigorous theory and simplified model of the band-to-band tunneling in silicon},
+journal = {Solid-State Electronics},
+volume = {36},
+number = {1},
+pages = {19-34},
+year = {1993},
+issn = {0038-1101},
+doi = {https://doi.org/10.1016/0038-1101(93)90065-X},
+author = {A. Schenk},
+abstract = {The phonon-assisted band-to-band tunneling rate in crystalline silicon is calculated using the equilibrium Green's function formalism. Electron-phonon collisions, that balance the momentum, are included in the perturbation operator. Houston-type solutions are used for the time dependence of the Bloch states. RPA decoupling yields a tractable expression for the differential tunneling conductivity. Its evaluation is presented explicitly, taking exactly into account the anisotropy of the six conduction band valleys. A simplified rate formula for the purpose of device simulation is then derived from the general expression, restricting the field strength and using reasonable models for the matrix elements. It is shown that indirect, phonon-assisted tunneling largely exceeds direct tunneling at all events. Finally, band-to-band tunneling is compared with trap-assisted tunneling. We conclude that the pre-breakdown range in silicon is dominated by tunneling via traps.}
+}
+\end{filecontents}
+%
+% If IEEEtran.cls has not been installed into the LaTeX system files,
+% manually specify the path to it like:
+% \documentclass[journal]{../sty/IEEEtran}
+
+
+\usepackage{biblatex} %backend tells biblatex what you will be using to process the bibliography file
+\addbibresource{citations.bib}
+\begin{document}
+
+\title{Band-to-Band Tunnelling in SOI MOSFETs\\}
+\author{EE724 Project Report\\
+Abhineet Agarwal, Harsh Pujare, Kushagra Gehlot\\
+Mentor - Jay Sonawane \\
+Instructor - Prof. Udayan Ganguly\\
+\textit{IIT Bombay, Powai, Mumbai, India - 400076}
+}
+
+\maketitle
+
+\begin{abstract}
+We analyse Band-to-Band Tunneling in Partially and Fully-Depleted SOI MOSFETs, optimising design parameters to minimise and maximise BTBT current for applications such as BTBT Integrators and Inverters, respectively. Band-to-Band tunneling is used to achieve ultra-low power hardware neurons by having low current compared to other CMOS implementations, thus enabling large-scale Spiking Neural Networks(SNN) in hardware. The dependence of BTBT current on temperature and gate length scaling is also analysed.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Neuromorphic computing, BTBT, SNN, FD/PD
+\end{IEEEkeywords}
+
+\section{Introduction}
+Neuromorphic computing architectures consisting of
+biologically inspired neural networks are excellently
+manifested by the spiking neural networks (SNNs). The
+enormous number of neurons in the human brain makes it
+essential to use large SNNs to realize biological neural
+networks. Compact area and energy-efficient technology are
+essential for large-scale deployment of neuromorphic
+computing hardware for various applications.\\
+Band-to-Band tunnelling is a quantum mechanical phenomena where electrons move from the valence band of the intrinsic region to the conduction band of the adjacent P-type doped region. This can occur when a large bias voltage is applied at the drain. BTBT can be used to create a "hole storage" at the floating body of a SOI MOSFET. This enables the usage of such devices for a variety of applications in neuromorphic computing.\\
+In phase 1 of the project, we minimise BTBT current in a BTBT Partially Depleted(PD)-SOI MOSFET Integrator (used to trigger spikes in the neural circuit after the voltage crosses a threshold) to decrease the power consumption of the neuron to enable large-scale SNN implementations, by varying design parameters\cite{sonawane2023design}. We identify three important parameters on whom the current depends. In phase 2, we maximise BTBT current in a Fully Depleted(FD)-SOI MOSFET BTBT-based Inverter to enable a fast build-up of holes in the floating MOSFET body. We do this by varying $N_{CH}$, $N_{SD}$ and $L_{OV}$(overlap length, between the gate and source/drain). We also check for temperature dependence of the BTBT current, and the changes in current on scaling the gate length from 32nm to 22nm.
+\section{Motivation}
+
+To implement SNNs on a large scale, efficient neurons that are low area and energy efficient are necessary. With BTBT neurons being used as one such implementation, decreasing BTBT current is essential for increasing energy efficiency and decreasing spiking frequency for an enhanced biologically plausible neuron implementation. Determining device design parameters directly affecting tunnelling current is crucial for fine-tuning manufacturing processes for optimal performance. \\
+Using BTBT neurons for implementing an inverter offers the same benefits of energy efficiency. Maximising BTBT current is needed for high charging speeds to increase device bandwidth. For a future scaling of the device size to improve area efficiency, a study is necessary to see the effects of the same on BTBT current. Similarly, temperature variations can lead to varying tunnelling currents can vary device performance. We perform a detailed analysis on each of these performance factors.
+
+
+\section{Literature Survey}
+
+\subsection{Band-to-Band Tunneling}\label{AA}
+In band-to-band tunneling charge carriers tunnel through the forbidden energy band gap from one band to another \cite{10815}\cite{tuwien}. Several models have been proposed to describe band-to-band tunneling.
+\begin{itemize}
+\item \textbf{Hurkx Model}: It describes BTBT as a result of the coupling of electronic states across the tunnel barrier. The model considers both the direct and indirect tunneling processes. Direct tunneling involves the transfer of carriers through the energy barrier, while indirect tunneling occurs via trap-assisted tunneling mechanisms. It provides a description of tunneling in terms of carrier energies, tunneling distance, and the effective mass of carriers \cite{121690}.
+\item \textbf{Schenk Model}: This model focuses on the impact of the electric field on band-to-band tunneling. It considers the electric field dependence of tunneling probabilities and incorporates the effects of band non-parabolicity. It provides insights into the role of electric fields in enhancing or suppressing tunneling currents \cite{SCHENK199319}.
+\item \textbf{Nonlocal Path Model}: This model takes into account the nonlocal nature of tunneling paths in the device structure. It considers the contributions from multiple tunneling paths, accounting for their varying lengths and associated probabilities. It offers a more accurate representation of tunneling behavior in realistic device geometries compared to simpler models. In our simulations, we use the NLP model. \cite{Fukuda2013OnTN}. 
+\vspace{1mm}
+\vspace{0.2pt}
+\end{itemize}
+
+
+
+\subsection{PD-SOI MOSFET BTBT Integrator}
+\begin{itemize}
+\item The device is used as a leaky integrator in BTBT mode by applying a sufficiently high voltage between the body and source/drain junction. The body of the device is used as an integrator output terminal. 
+\item The electrons in the body tunnel to the drain (Id,BTBT), leaving holes in the body to cause the body potential to rise. I(SB) is the hole leakage current between the source and body, which results in leaky integration. However, there is also an electron leakage current from the drain to the source through the conduction band, which results in power loss\cite{9782075}\cite{9082814}.
+\begin{figure}[h]
+    \centering
+    \includegraphics[height = 5.3cm, width = 0.9\linewidth]{Screenshot 2024-05-06 at 5.33.26 AM.png}
+    \caption{Schematic of (PD)SOI-MOSFET}
+    \label{fig:result}
+\end{figure}
+\end{itemize}
+
+\subsection{FD-SOI MOSFET BTBT Inverter}
+\begin{itemize}
+\item The device is used as a leaky inverter in BTBT mode by applying a sufficiently high voltage between the body and the source/drain junction. The body of the device is used as the inverter output terminal. 
+\item A mechanism similar to the BTBT Integrator is used. A high BTBT current is needed for quick rise time of $V_{OUT}$ at low $V_{IN}$ voltages. The SS regime transistor discharges the output terminal when the input goes high. This is the reset phase.
+\begin{figure}[h]
+    \centering
+    \includegraphics[height = 5.3cm, width = 0.9\linewidth]{Screenshot 2024-05-06 at 5.27.43 AM.png}
+    \caption{Schematic of (FD)SOI-MOSFET Inverter}
+    \label{fig:PDSOI}
+\end{figure}
+\end{itemize}
+
+\section{Methodology}{
+
+\subsection{Phase 1: BTBT Integrator}
+The 32nm PD-SOI MOSFET fabricated at GF with gate length (LG)/width (W) of 40/450 nm was used. The electrical measurements were performed
+using an Agilent B1500 Semiconductor parameter analyzer. A well-calibrated Sentaurus TCAD\cite{sen1} deck was used. For design space analysis, variation in channel height ($H_{CH}$), buried oxide thickness ($H_{BOX}$), substrate height ($H_{SUB}$), drain-gate (D-G) and source-gate (S-G) overlap length ($L_{OV}$), equivalent oxide thickness ($T_{OX}$), channel ($N_{CH}$) and source/drain doping ($N_{SD}$) were considered, and the simulation results were analysed to find ways to reduce the BTBT current.  
+
+\subsection{Phase 2: BTBT Inverter}
+The 22nm FDXSOI MOSFET fabricated at GF with gate length (LG)/width (W) of 25/300 nm was used. The electrical measurements were performed
+using an Agilent B1500 Semiconductor parameter analyzer. A well-calibrated Sentaurus TCAD\cite{sen1} deck was used. For increasing BTBT current, changes in drain-gate (D-G) and source-gate (S-G) overlap length ($L_{OV}$) and channel ($N_{CH}$) doping were considered to find the optimal device for maximum BTBT current. 
+
+We checked the I-V characteristics at three values of temperature for the base design (300 K, 358 K and 398 K) for both the PDSOI MOSFET and FDSOI MOSFET to study the variability of BTBT current with temperature. 
+
+The effects of L-G scaling from 32nm to 22nm were also studied again by comparison of I-V characteristics, before and after scaling, without changing the channel doping and with.
+}
+Parameters in the base design:
+\begin{center}
+\begin{tabular}{||c c c||} 
+ \hline
+ Parameter & 32nm PDSOI & 22nm FDX \\ [0.5ex] 
+ \hline\hline
+ $L_G$ & 40 nm & 25 nm \\ 
+ \hline
+ $H_{CH}$ & 40 nm & 8 nm\\
+ \hline
+ $H_{box}$ & 100 nm & 20 nm \\
+ \hline
+ $H_{sub}$ & 100 nm & 10 nm\\
+ \hline
+ $L_{OV}$ & 2.5 nm & 1 nm\\ [1ex] 
+ \hline
+ $L_{sp}$ & 20 nm & 7 nm\\
+ \hline
+ $T_{ox}$ & 1 nm & 1 nm\\
+ \hline
+ $N_{ch}$ & 6.4e17 & 1e12$cm^{-3}$ \\ [1ex] 
+ \hline
+ $N_{sd}$ & 1e20 & 1e20$cm^{-3}$ \\ [1ex] 
+ \hline
+\end{tabular}
+\end{center}
+\section{RESULTS}
+
+\subsection{Phase 1: BTBT Integrator}
+\begin{itemize}
+\item $H_{BOX}$ and $H_{CH}$ scaling has little effect on the BTBT current. This is primarily because BTBT predominantly occurs in the
+D-G overlap region.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{Hbox.png}
+    \caption{Variation with $H_{BOX}$\\
+    I-V characteristics plotted at $H_{BOX}$ of 10 nm, 25 nm, 40 nm and 100 nm.}
+    \label{fig:enter-label}
+\end{figure}
+\vspace{-1.3cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{Hcho.png}
+    \caption{Variation with $H_{CH}$\\
+    I-V characteristics plotted at $H_{CH}$ of 10 nm, 25 nm, 40 nm and 100 nm.}
+    \label{fig:enter-label}
+\end{figure}
+\item A slight increase in the BTBT current is observed as the D-G overlap ($L_{OV}$) increases. This is maybe because of enhanced electric field at the junction.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{Hch.png}
+    \caption{Variation with $L_{OV}$\\
+    I-V characteristics plotted at $L_{OV}$ of 1 nm, 1.5, 2.5 nm and 3.5 nm.}
+    \label{fig:enter-label}
+\end{figure}
+\item BTBT current increases with an increase in the channel doping ($N_{CH}$). 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{image.png}
+    \caption{Variation with $N_{CH}$\\
+    I-V characteristics plotted at $N_{CH}$ of 6.4e17, 1e17 and 5e16}
+    \label{fig:enter-label}
+\end{figure}
+
+\item Increase in the S-D doping ($N_{SD}$) leads to a large increase in the BTBT current. 
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{N1.png}
+    \caption{Variation with $N_{SD}$\\
+    I-V characteristics plotted at $N_{SD}$ of 1e20, 7e19, 5e19 and 3e19}
+    \label{fig:enter-label}
+\end{figure}
+Higher $N_{CH}$ and $N_{SD}$ values lead to a reduction in the depletion width at the drain-channel junction. This results in a steeper energy band profile, shorter tunnel lengths, and a higher electric field in the overlap region.
+
+
+
+
+
+\subsection{Phase 2: BTBT Inverter}
+\begin{itemize}
+\item Increasing $L_{OV}$ increases the BTBT current slightly, but increasing $N_{CH}$ increases it by a large amount. $N_{SD}$ already being $10^{20}$ in the base design cannot be increased any further. Optimal design for maximum BTBT current is found at $L_{OV}$ of $1.4$nm and $N_{CH}$ of $10^{17}$. Increasing $L_{OV}$ beyond this at an $N_{CH}$ of $10^{17}$ leads to convergence issues.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{Lov_og.png}
+    \caption{$L_{OV}$ variation \\
+    I-V characteristics plotted at $L_{OV}$ of 1 nm, 1.05 nm, 1.1 nm. 1.15 nm, 1.2 nm and 1.25 nm.}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{Nch_og.png}
+    \caption{Variation with $N_{ch}$ at $L_{OV}$ of 1nm\\
+    I-V characteristics plotted at $N_{ch}$ of 1e12, 1e14, 1e16 and 1e17.}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{Nch_0.00125.png}
+    \caption{Variation with $N_{ch}$ at $L_{OV} of 1.25nm$\\
+    I-V characteristics plotted at $N_{ch}$ of 1e12, 1e14, 1e16 and 1e17.}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{optimize.png}
+    \caption{Finding the optimal design}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{optimize_1.png}
+    \caption{Finding the optimal design}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{optimize_2.png}
+    \caption{Finding the optimal design; the maximum current is observed at $L_{OV}$ of 1.4nm and $N_{ch}$ of 1e17. }
+    \label{fig:enter-label}
+\end{figure}
+\item A regular and fairly large increase in BTBT current is observed at increasing temperature in both the cases. This is because if temperature increases then the bandgap will decrease and hence tunnelling probability increases leading to increase in tunnelling current\cite{article}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{T_32.png}
+    \caption{Temperature variability for 32nm PDSOI\\
+    Plots at temperatures of 300 K, 358 K and 398 K.}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{T_22.png}
+    \caption{Temperature variability for 22nm FDXSOI\\
+    Plots at temperatures of 300 K, 358 K and 398 K.}
+    \label{fig:enter-label}
+\end{figure}
+\item We observe that just scaling down the lengths from 32nm PDSOI to 22nm FDXSOI or scaling them up from 22nm to 32nm is not enough. In order to replicate the I-V characteristics, the channel doping ($N_{CH}$) also needs to be changed accordingly to ensure the channel is fully depleted in the 22nm case, and partially depleted in the 32nm case.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.2cm, height=5.2cm]{length.png}
+    \caption{$L_G$ scaling}
+    \label{fig:enter-label}
+\end{figure}
+\end{itemize}
+\section{Conclusion} 
+In the first stage, we performed design space and variability analysis to
+achieve a lower BTBT current. We inferred from the simulations that a low
+LOV, low NSD, and low NCH are favorable parameters for
+reducing the BTBT current. 
+
+In the second stage, we investigated the effects of $L_G$ scaling from a 32nm PDSOI to a 22nm FDX SOI MOSFET. We performed design space and variability analysis of the FDX22 MOSFET to achieve higher BTBT current, and found an optimal design at an $L_{OV}$ of 1.4 nm and an $N
+{ch}$ of 1e17 $cm^{-3}$. We also investigated the effect of temperature on BTBT current and observed that it increases with increase in temperature.
+\printbibliography
+
+\end{document}

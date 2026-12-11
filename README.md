@@ -201,3 +201,7 @@ We thank Prof. Udayan Ganguly for his guidance throughout this project, Jay Sona
 ---
 
 **Note:** This project demonstrates practical applications of nanoelectronics in emerging neuromorphic computing architectures, contributing to the development of energy-efficient hardware for artificial intelligence.
+
+## Report LaTeX source
+
+`report-latex/` holds the LaTeX source (IEEEtran) and figures for the project report.
